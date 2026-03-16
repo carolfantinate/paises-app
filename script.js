@@ -39,26 +39,3 @@ function buscarPais() {
             resultado.innerHTML = `<p>País não encontrado</p>`
         })
 }
-
-fetch("https://restcountries.com/v3.1/all")
-    .then(res => res.json())
-    .then(paises => {
-
-        mostrarPaises(paises)
-
-    })
-
-function mostrarPaises(paises) {
-    resultado.innerHTML = ''
-    paises.forEach(pais => {
-        const card = document.createElement('div')
-        card.classList.add('card')
-        card.innerHTML = `
-            <img src="${pais.flags.svg}">
-            <h3>${pais.name.common}</h3>
-            <p>${pais.capital ? pais.capital[0] : "Sem capital"}</p>
-        `
-
-        resultado.appendChild(card)
-    })
-}
